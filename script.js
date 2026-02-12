@@ -8,7 +8,7 @@ const map = new mapboxgl.Map({
 });
 
 map.on('load', () => {
-    // Add a data source containing GeoJSON data
+    // Add a CUSTOM data source containing GeoJSON data
     map.addSource('uoft-data', {
         type: 'geojson',
         data: {
@@ -40,4 +40,23 @@ map.on('load', () => {
             'circle-color': '#fc01f4'
         }
     });
+
+    // wasn't working before; must be within "map.on('load', () => {..." section
+    // Add an existing data source from a GeoJSON file
+    map.addSource('buildings-data', {
+        type: 'geojson',
+        data: 'https://raw.githubusercontent.com/mehana99-sketch/ggr472-exiv/refs/heads/main/data/wk5-data/buildings.geojson'
+        // Your URL to your buildings.geojson file
+        //  Taken from URL to "raw" buildings file, should be updated to repository link after publishing
+    });
+    map.addLayer({
+        'id': 'buildings-point',
+        'type': 'circle',
+        'source': 'buildings-data',
+        'paint': {
+            'circle-radius': 15,
+            'circle-color': '#50fc01'
+        }
+    });
 });
+
